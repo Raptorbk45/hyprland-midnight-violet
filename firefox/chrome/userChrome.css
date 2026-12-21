@@ -1,0 +1,93 @@
+/* Midnight Violet — Firefox (Hyprland) */
+:root {
+    --mv-base:    #14111f;
+    --mv-window:  #181425;
+    --mv-surface: #221c33;
+    --mv-border:  #352b4d;
+    --mv-text:    #e6def5;
+    --mv-muted:   #9a8fb5;
+    --mv-accent:  #b48cff;
+
+    --lwt-accent-color:          var(--mv-base) !important;
+    --lwt-accent-color-inactive: var(--mv-base) !important;
+    --lwt-text-color:            var(--mv-text) !important;
+    --toolbox-bgcolor:           var(--mv-base) !important;
+    --toolbox-bgcolor-inactive:  var(--mv-base) !important;
+    --toolbox-textcolor:         var(--mv-text) !important;
+    --toolbar-bgcolor:           var(--mv-window) !important;
+    --toolbar-color:             var(--mv-text) !important;
+    --toolbar-field-background-color:       var(--mv-surface) !important;
+    --toolbar-field-focus-background-color: var(--mv-surface) !important;
+    --toolbar-field-color:                  var(--mv-text) !important;
+    --toolbar-field-focus-color:            var(--mv-text) !important;
+    --toolbar-field-border-color:           transparent !important;
+    --toolbar-field-focus-border-color:     var(--mv-accent) !important;
+    --tab-selected-bgcolor:      var(--mv-surface) !important;
+    --tab-selected-textcolor:    var(--mv-text) !important;
+    --tab-hover-background-color: color-mix(in srgb, var(--mv-surface) 60%, transparent) !important;
+    --focus-outline-color:       var(--mv-accent) !important;
+    --arrowpanel-background:     var(--mv-window) !important;
+    --arrowpanel-color:          var(--mv-text) !important;
+    --arrowpanel-border-color:   var(--mv-border) !important;
+    --panel-separator-color:     var(--mv-border) !important;
+    --urlbarView-highlight-background: var(--mv-accent) !important;
+    --urlbarView-highlight-color:      var(--mv-base) !important;
+    --sidebar-background-color:  var(--mv-window) !important;
+    --sidebar-text-color:        var(--mv-text) !important;
+    --chrome-content-separator-color: var(--mv-border) !important;
+    --button-primary-bgcolor:    var(--mv-accent) !important;
+    --button-primary-color:      var(--mv-base) !important;
+    --color-accent-primary:      var(--mv-accent) !important;
+}
+
+/* Sin botones de minimizar / maximizar / cerrar (Hyprland los maneja) */
+.titlebar-buttonbox-container,
+.titlebar-spacer[type="post-tabs"] { display: none !important; }
+
+/* Fondo de la zona de pestañas */
+#navigator-toolbox,
+#TabsToolbar,
+#titlebar { background-color: var(--mv-base) !important; }
+
+/* Pestaña activa: fondo surface + línea violeta abajo */
+.tab-background { border-radius: 8px !important; }
+.tabbrowser-tab[selected] .tab-background {
+    background: var(--mv-surface) !important;
+    box-shadow: inset 0 -2px 0 var(--mv-accent) !important;
+    outline: none !important;
+}
+.tabbrowser-tab:not([selected]) .tab-label { color: var(--mv-muted) !important; }
+.tab-throbber, .tab-icon-pending { fill: var(--mv-accent) !important; }
+
+/* Barra de navegación */
+#nav-bar {
+    background: var(--mv-window) !important;
+    border-top: none !important;
+    box-shadow: none !important;
+}
+
+/* Barra de direcciones redondeada */
+#urlbar-background {
+    border-radius: 10px !important;
+    border: 1px solid var(--mv-border) !important;
+}
+#urlbar[focused] #urlbar-background {
+    border-color: var(--mv-accent) !important;
+    outline: none !important;
+}
+
+/* Menús y paneles */
+menupopup, panel {
+    --panel-background: var(--mv-window) !important;
+    --panel-color:      var(--mv-text) !important;
+    --panel-border-color: var(--mv-border) !important;
+    --panel-border-radius: 10px !important;
+}
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+    background-color: var(--mv-surface) !important;
+    color: var(--mv-text) !important;
+}
+
+/* Barra de marcadores y separador con el contenido */
+#PersonalToolbar { background: var(--mv-window) !important; }
+#browser, #tabbrowser-tabbox { border-top: 1px solid var(--mv-border) !important; }

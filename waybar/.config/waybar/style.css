@@ -1,0 +1,104 @@
+/* Midnight Violet — Waybar */
+@define-color base #14111f;
+@define-color surface #221c33;
+@define-color border #352b4d;
+@define-color text #e6def5;
+@define-color muted #9a8fb5;
+@define-color accent #b48cff;
+@define-color accent2 #79b8ff;
+
+* {
+    font-family: "Noto Sans", "FontAwesome", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+}
+window#waybar {
+    background: alpha(@base, 0.96);
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 12px;
+}
+tooltip {
+    background: @base;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 8px;
+}
+#custom-power {
+    font-family: "MesloLGS Nerd Font Propo";
+    font-size: 16px;
+    color: @accent;
+    padding: 0 12px;
+    margin: 4px 0 4px 4px;
+    border-radius: 8px;
+    min-width: 20px;
+}
+#custom-power:hover { background: @surface; }
+#workspaces { margin: 4px 0; }
+#workspaces button {
+    padding: 0 9px;
+    margin: 0 1px;
+    border-radius: 7px;
+    color: @muted;
+    background: transparent;
+}
+#workspaces button:hover { background: @surface; color: @text; }
+#workspaces button.active { background: @accent; color: @base; font-weight: bold; }
+#workspaces button.urgent { background: #e88791; color: @base; }
+#clock {
+    font-size: 14px;
+    font-weight: bold;
+    color: @text;
+    padding: 0 16px;
+}
+#cpu, #memory, #network, #pulseaudio, #tray {
+    padding: 0 10px;
+    margin: 4px 0;
+    border-radius: 8px;
+}
+#cpu, #memory { color: @muted; }
+#cpu:hover, #memory:hover { background: @surface; color: @text; }
+#network, #pulseaudio { background: @surface; color: @accent; }
+#network.disconnected, #pulseaudio.muted { color: @muted; }
+#pulseaudio:hover { background: @border; }
+#tray { margin-right: 6px; }
+
+#custom-disks { padding: 0 10px; margin: 4px 0; border-radius: 8px; background: @surface; color: @accent; }
+#custom-disks:hover { background: @border; }
+#custom-disks.warning { color: #e88791; }
+
+#custom-screenshot, #custom-notifications {
+    padding: 0 10px;
+    margin: 4px 0;
+    border-radius: 8px;
+    color: @accent;
+    background: @surface;
+}
+#custom-screenshot:hover, #custom-notifications:hover { background: @border; }
+#custom-notifications.dnd-notification, #custom-notifications.dnd-none { color: @muted; }
+
+.modules-right { margin-right: 6px; }
+.modules-left  { margin-left: 2px; }
+
+#mpris {
+    padding: 0 12px;
+    margin: 4px 0 4px 8px;
+    border-radius: 8px;
+    background: @surface;
+    color: @accent;
+}
+#mpris.paused { color: @muted; }
+#mpris:hover { background: @border; }
+
+#custom-replay {
+    font-family: "MesloLGS Nerd Font Propo";
+    padding: 0 10px;
+    margin: 4px 0;
+    border-radius: 8px;
+    background: @surface;
+}
+#custom-replay.on  { color: #e88791; }
+#custom-replay.off { color: @muted; }
+#custom-replay:hover { background: @border; }

@@ -1,0 +1,4 @@
+# Paquetes AUR (no disponibles en repos oficiales ni de CachyOS).
+# Verificado con `pacman -Si`: todos los paquetes candidatos están en repos
+# oficiales/CachyOS, así que por ahora no hay paquetes AUR.
+# Si agregás uno, instalalo con tu helper AUR (por ejemplo: paru -S <paquete>).

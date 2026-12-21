@@ -1,0 +1,76 @@
+# Paquetes de los dotfiles (repos oficiales de Arch / CachyOS)
+# Instalar con: sudo pacman -S --needed $(grep -vE '^\s*(#|$)' packages.txt)
+
+# Base Hyprland
+hyprland
+hyprpaper
+hyprlock
+hypridle
+xdg-desktop-portal-hyprland
+hyprshutdown          # opcional: atajo SUPER+M; si falta, usa hyprctl dispatch exit
+
+# Barra, notificaciones y menús
+waybar
+rofi
+swaync
+wlogout
+grim
+slurp
+wl-clipboard
+
+# Terminal y shell
+kitty
+fish
+cachyos-fish-config   # sourceado por config.fish
+starship
+fastfetch
+eza
+bat
+fzf
+btop
+
+# Tema, íconos y fuentes
+breeze
+breeze-gtk            # gtk-theme-name=Breeze
+plasma-integration
+kconfig               # provee kwriteconfig6
+papirus-icon-theme
+bibata-cursor-theme
+noto-fonts
+noto-fonts-emoji
+ttf-meslo-nerd        # provee MesloLGS Nerd Font
+awesome-terminal-fonts  # provee fontawesome-regular.ttf
+
+# Audio, medios y captura
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber           # wpctl
+libpulse              # pactl (clip-replay)
+playerctl
+pavucontrol
+brightnessctl
+libnotify             # notify-send
+gpu-screen-recorder
+ffmpeg
+imagemagick
+
+# Apps y escritorio KDE
+spotify-launcher
+discord
+fluxer
+firefox
+dolphin
+plasma-workspace      # provee plasma-apply-colorscheme
+polkit-kde-agent
+
+# Herramientas y dependencias de scripts
+stow
+git
+jq                    # workspace-sync.sh, music-toggle
+python
+python-gobject        # gi para disks.py y procs.py
+gtk3                  # popups GTK de waybar
+xdg-user-dirs         # xdg-user-dir en screenshot.sh
+xdg-utils             # xdg-open en la función open de fish
+wayvnc                # wayvnc-fallback.sh

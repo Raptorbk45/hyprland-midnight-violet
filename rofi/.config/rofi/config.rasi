@@ -1,0 +1,11 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark-Color";
+    display-drun: "  Apps";
+    display-run: "  Ejecutar";
+    display-window: "  Ventanas";
+    drun-display-format: "{name}";
+    font: "Noto Sans 12";
+}
+@theme "midnight-violet"

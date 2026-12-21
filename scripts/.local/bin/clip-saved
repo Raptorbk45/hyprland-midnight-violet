@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Invocado por gpu-screen-recorder (-sc) después de guardar un clip.
+# $1 = ruta del archivo, $2 = tipo ("replay", "regular", "screenshot").
+notify-send -a "Clip" -i media-record -t 2500 \
+  -h string:x-canonical-private-synchronous:clip -h int:transient:1 \
+  "Clip guardado" "$(basename "$1")"

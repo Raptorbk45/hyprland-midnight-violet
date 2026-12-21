@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Abre/oculta Spotify en el special workspace "music".
+# --background: lo inicia oculto (autostart), sin mostrarlo.
+BG=0; [[ "${1:-}" == "--background" ]] && BG=1
+CLASS_RE='^(spotify|Spotify)$'
+
+has_win() { hyprctl clients -j | jq -e --arg re "$CLASS_RE" '.[] | select(.class|test($re))' >/dev/null; }
+
+if has_win; then
+    (( BG )) || hyprctl dispatch 'hl.dsp.workspace.toggle_special("music")'
+    exit 0
+fi
+
+pgrep -x spotify >/dev/null || setsid -f spotify-launcher >/dev/null 2>&1
+
+if (( ! BG )); then
+    for _ in $(seq 150); do has_win && break; sleep 0.2; done
+    hyprctl dispatch 'hl.dsp.workspace.toggle_special("music")'
+fi

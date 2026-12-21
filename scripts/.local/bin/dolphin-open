@@ -1,0 +1,3 @@
+#!/bin/sh
+# Abre Dolphin desacoplado de la terminal: no la bloquea ni hereda su salida.
+setsid -f dolphin "$@" >/dev/null 2>&1

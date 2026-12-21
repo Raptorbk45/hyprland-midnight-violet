@@ -1,0 +1,181 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 4,
+    "modules-left": [
+        "custom/power",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock",
+        "mpris"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "custom/disks",
+        "network",
+        "pulseaudio",
+        "custom/replay",
+        "custom/screenshot",
+        "custom/notifications",
+        "tray"
+    ],
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip-format": "Menú de sesión",
+        "on-click": "pgrep -x -u $(id -u) wlogout >/dev/null || exec $HOME/.local/bin/wlogout -b 2"
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+            "11": "1",
+            "12": "2",
+            "13": "3",
+            "14": "4",
+            "15": "5",
+            "16": "6",
+            "17": "7",
+            "18": "8",
+            "19": "9",
+            "20": "10"
+        },
+        "all-outputs": false,
+        "sort-by-number": true,
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "DP-2": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "HDMI-A-1": [
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+            ]
+        }
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%d/%m · %H:%M}",
+        "tooltip-format": "<big>{:%A %d de %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "cpu": {
+        "format": "CPU {usage}%",
+        "interval": 5,
+        "tooltip-format": "Clic para ver procesos por CPU",
+        "on-click": "python3 $HOME/.config/waybar/scripts/procs.py cpu"
+    },
+    "memory": {
+        "format": "RAM {percentage}%",
+        "interval": 5,
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB\nClic para ver procesos por RAM",
+        "on-click": "python3 $HOME/.config/waybar/scripts/procs.py mem"
+    },
+    "network": {
+        "format-wifi": "  {signalStrength}%",
+        "format-ethernet": "  LAN",
+        "format-disconnected": "Sin red",
+        "tooltip-format": "{ifname}\n{ipaddr}",
+        "interval": 5
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "  Silencio",
+        "format-icons": {
+            "headphone": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "if pgrep -x -u $(id -u) pavucontrol >/dev/null; then pkill -x -u $(id -u) pavucontrol; else exec pavucontrol; fi",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5,
+        "tooltip-format": "{desc}"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "custom/disks": {
+        "exec": "python3 $HOME/.config/waybar/scripts/disks.py --status",
+        "return-type": "json",
+        "interval": 30,
+        "on-click": "python3 $HOME/.config/waybar/scripts/disks.py"
+    },
+    "custom/replay": {
+        "exec": "$HOME/.local/bin/clip-replay status",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "$HOME/.local/bin/clip-replay toggle; pkill -RTMIN+8 waybar",
+        "signal": 8
+    },
+    "custom/screenshot": {
+        "format": "",
+        "tooltip-format": "Clic: seleccionar región\nClic derecho: todas las pantallas\nGuarda y copia la captura",
+        "on-click": "bash $HOME/.config/waybar/scripts/screenshot.sh region",
+        "on-click-right": "bash $HOME/.config/waybar/scripts/screenshot.sh full"
+    },
+    "mpris": {
+        "player": "spotify",
+        "format": "{status_icon}  {title} – {artist}",
+        "format-stopped": "",
+        "status-icons": { "playing": "", "paused": "" },
+        "max-length": 45,
+        "tooltip-format": "{title}\n{artist} · {album}\nClic: pausa · Rueda: siguiente/anterior · Clic der.: abrir",
+        "on-click": "playerctl -p spotify play-pause",
+        "on-scroll-up": "playerctl -p spotify previous",
+        "on-scroll-down": "playerctl -p spotify next",
+        "on-click-right": "$HOME/.local/bin/music-toggle"
+    },
+    "custom/notifications": {
+        "format": "{icon} {0}",
+        "format-icons": {
+            "none": "",
+            "notification": "",
+            "dnd-none": "",
+            "dnd-notification": "",
+            "inhibited-none": "",
+            "inhibited-notification": "",
+            "dnd-inhibited-none": "",
+            "dnd-inhibited-notification": ""
+        },
+        "return-type": "json",
+        "exec": "$HOME/.local/bin/swaync-client -swb",
+        "on-click": "$HOME/.local/bin/swaync-client -t -sw",
+        "on-click-right": "$HOME/.local/bin/swaync-client -d -sw",
+        "tooltip": false,
+        "escape": true
+    }
+}

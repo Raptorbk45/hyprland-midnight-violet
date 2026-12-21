@@ -1,0 +1,26 @@
+# Ajenos a los dotfiles
+/.bfx/
+/bf1943-server/
+/_legacy/
+# Backups y basura
+*backup*
+*.bak
+*.bak-*
+*.disabled
+*.orig
+*.log
+__pycache__/
+*.pyc
+# Secretos
+*cookie*
+*credential*
+*token*
+*.sqlite
+.env
+fish_variables
+# Imágenes (no se versionan; salvo docs/ para capturas propias si se agregan)
+*.jpg
+*.jpeg
+*.png
+*.webp
+!docs/**

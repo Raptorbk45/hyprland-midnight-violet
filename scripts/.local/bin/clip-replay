@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# clip-replay — Replay estilo ShadowPlay (últimos 30 s) con gpu-screen-recorder.
+# Subcomandos: start | stop | toggle | save | status
+
+set -u
+
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/clip-replay.pid"
+OUTDIR="$HOME/Vídeos/Clips"
+LOGFILE="$HOME/.cache/clip-replay.log"
+SAVED_SCRIPT="$HOME/.local/bin/clip-saved"
+PATTERN="gpu-screen-recorder.*-r 30"
+
+get_pid() {
+    local pid=""
+    if [[ -f "$PIDFILE" ]]; then
+        pid="$(cat "$PIDFILE" 2>/dev/null)"
+        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+            printf '%s\n' "$pid"
+            return 0
+        fi
+    fi
+    pid="$(pgrep -f "$PATTERN" 2>/dev/null | head -n1)"
+    if [[ -n "$pid" ]]; then
+        printf '%s\n' "$pid"
+        return 0
+    fi
+    return 1
+}
+
+is_running() {
+    get_pid >/dev/null 2>&1
+}
+
+start() {
+    if is_running; then
+        return 0
+    fi
+    mkdir -p "$OUTDIR" "$HOME/.cache"
+    # Truncar el log si supera 1 MB.
+    if [[ -f "$LOGFILE" ]] && (( $(stat -c%s "$LOGFILE" 2>/dev/null || echo 0) > 1048576 )); then
+        : > "$LOGFILE"
+    fi
+    local audio_src audio_arg
+    audio_src="$(pactl list sources short 2>/dev/null | awk '/G635/ && !/monitor/ {print $2; exit}')"
+    if [[ -n "$audio_src" ]]; then
+        audio_arg="default_output|$audio_src"
+    else
+        audio_arg="default_output|default_input"
+    fi
+    setsid gpu-screen-recorder \
+        -w DP-2 \
+        -f 60 \
+        -r 30 \
+        -replay-storage ram \
+        -c mp4 \
+        -k h264 \
+        -q very_high \
+        -a "$audio_arg" \
+        -o "$OUTDIR" \
+        -sc "$SAVED_SCRIPT" \
+        >> "$LOGFILE" 2>&1 < /dev/null &
+    echo "$!" > "$PIDFILE"
+}
+
+stop() {
+    local pid
+    pid="$(get_pid)" || { rm -f "$PIDFILE"; return 0; }
+    kill -SIGINT "$pid" 2>/dev/null || true
+    # Esperar a que termine para poder reiniciar limpio.
+    local i
+    for i in $(seq 1 20); do
+        kill -0 "$pid" 2>/dev/null || break
+        sleep 0.1
+    done
+    rm -f "$PIDFILE"
+}
+
+toggle() {
+    if is_running; then
+        stop
+    else
+        start
+    fi
+}
+
+save() {
+    local pid
+    if pid="$(get_pid)"; then
+        kill -SIGUSR1 "$pid"
+    else
+        notify-send -a "Clip" -i media-record -t 2500 \
+            -h string:x-canonical-private-synchronous:clip -h int:transient:1 \
+            "Replay apagado"
+    fi
+}
+
+status() {
+    if is_running; then
+        printf '%s\n' '{"text":"󰑋","class":"on","tooltip":"Replay activo (30 s)\nAlt+F10: guardar clip · Clic: apagar"}'
+    else
+        printf '%s\n' '{"text":"󰑋","class":"off","tooltip":"Replay apagado\nClic: encender"}'
+    fi
+}
+
+case "${1:-}" in
+    start)  start ;;
+    stop)   stop ;;
+    toggle) toggle ;;
+    save)   save ;;
+    status) status ;;
+    *)
+        echo "Uso: $(basename "$0") {start|stop|toggle|save|status}" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,82 @@
+* {
+    bg:         #14111fe6;
+    bg-alt:     #221c33;
+    border-col: #352b4d;
+    fg:         #e6def5;
+    muted:      #9a8fb5;
+    accent:     #b48cff;
+    dark:       #14111f;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:  0;
+    padding: 0;
+    spacing: 0;
+}
+window {
+    width:            640px;
+    location:         center;
+    anchor:           center;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    14px;
+    padding:          18px;
+}
+mainbox {
+    spacing:  14px;
+    children: [ inputbar, listview, mode-switcher ];
+}
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    10px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+prompt { text-color: @accent; }
+entry {
+    placeholder:       "Buscar...";
+    placeholder-color: @muted;
+    cursor:            text;
+}
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      4px;
+}
+element {
+    padding:       8px 12px;
+    border-radius: 8px;
+    spacing:       12px;
+}
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color:       @fg;
+}
+element selected.normal, element selected.active {
+    background-color: @accent;
+    text-color:       @dark;
+}
+element-icon {
+    size:             26px;
+    background-color: transparent;
+}
+element-text {
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}
+mode-switcher { spacing: 8px; }
+button {
+    padding:          6px;
+    border-radius:    8px;
+    background-color: @bg-alt;
+    text-color:       @muted;
+}
+button selected {
+    background-color: @accent;
+    text-color:       @dark;
+}

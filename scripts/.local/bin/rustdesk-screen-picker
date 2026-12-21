@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "$(date "+%F %T") args=[$*] outputs=[$XDPH_OUTPUT_SHARING_LIST]" >> /tmp/xdph-picker.log
+case "$XDPH_OUTPUT_SHARING_LIST" in
+  *DP-2*) printf "%s\n" "[SELECTION]r/screen:DP-2" ;;
+  *)      printf "%s\n" "[SELECTION]/screen:HDMI-A-1" ;;
+esac

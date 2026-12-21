@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lanza QuiverLauncher. Si FUSE no está disponible, usa --appimage-extract-and-run.
+APPIMAGE="$HOME/QuiverLauncher/QuiverLauncher-linux-x64.AppImage"
+if [ ! -x "$APPIMAGE" ]; then
+    printf 'quiverlauncher: no se encontró el AppImage en %s\n' "$APPIMAGE" >&2
+    exit 127
+fi
+if [ -e /dev/fuse ]; then
+    exec "$APPIMAGE" "$@"
+fi
+exec "$APPIMAGE" --appimage-extract-and-run "$@"
